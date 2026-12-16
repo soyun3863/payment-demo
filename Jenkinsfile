@@ -62,6 +62,24 @@ pipeline {
                 bat '.\\deploy.bat build\\libs\\ROOT.war'
             }
         }
+
+        // 6단계: 헬스체크. "배포 스크립트가 끝났다" 와 "서비스가 실제로 떠서 응답한다" 는 다르다.
+        // Tomcat 기동에 10~20초가 걸리므로 5초 간격으로 최대 2분까지 API를 호출해본다.
+        // 끝까지 정상 응답({"valid":true})이 없으면 이 단계가 실패 → 빌드 FAILURE 로 표시된다.
+        // (주의: 자동 롤백은 하지 않는다. 실패하면 사람이 이전 WAR 로 롤백한다.)
+        stage('Health Check') {
+            steps {
+                timeout(time: 2, unit: 'MINUTES') {
+                    waitUntil(initialRecurrencePeriod: 5000) {
+                        script {
+                            // returnStatus: 명령이 실패해도 예외 대신 종료 코드(0=성공)를 돌려준다
+                            def rc = bat(returnStatus: true, script: '''@curl.exe --fail --silent --max-time 5 -X POST http://localhost:8080/api/payments/validate -H "Content-Type: application/json" -d "{\\"amount\\":10000}" | findstr /C:"\\"valid\\":true"''')
+                            return rc == 0   // true 면 통과, false 면 5초 후 재시도
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // 파이프라인 전체 종료 후 처리
