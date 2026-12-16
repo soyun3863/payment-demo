@@ -97,3 +97,5 @@ curl.exe -X POST http://localhost:8080/api/payments/validate -H "Content-Type: a
 | Deploy 단계 후 Tomcat이 죽음 | Jenkins가 하위 프로세스를 종료시킴. `deploy.bat`의 `BUILD_ID=dontKillMe`로 방지(이미 적용) |
 | 8080 포트 충돌 | Tomcat `conf\server.xml`의 Connector 포트 변경 |
 | 한글 깨짐 | `deploy.bat`은 UTF-8 + `chcp 65001` 사용 |
+
+�ڵ� ���� �׽�Ʈ: Poll SCM Ȯ�ο�
