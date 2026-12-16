@@ -33,15 +33,15 @@
 
 ## 3. Jenkins를 Docker 없이 실행
 
-> **중요**: 최신 Jenkins는 **JDK 17 이상**이 필요합니다. 이 PC의 JDK 8로는 Jenkins가 실행되지 않으므로, Jenkins 실행용 JDK 17(또는 21)을 **추가로** 설치하세요 (기존 JDK 8은 그대로 둡니다. 프로젝트 빌드/Tomcat은 JDK 8 사용).
+> **중요**: 최신 Jenkins는 **JDK 21 이상**이 필요합니다. 이 PC의 JDK 8로는 Jenkins가 실행되지 않으므로, Jenkins 실행용 JDK 21을 **추가로** 설치하세요 (기존 JDK 8은 그대로 둡니다. 프로젝트 빌드/Tomcat은 JDK 8 사용).
 
-1. JDK 17 설치 (예: Temurin 17 zip) → 예: `C:\jdk-17`
+1. JDK 21 설치 (예: Temurin 21 zip) → 예: `C:\jdk-21`
 2. https://www.jenkins.io/download/ 에서 **Generic Java package (.war)** (LTS) 다운로드 → 예: `C:\jenkins\jenkins.war`
 3. 실행 (포트 8081, Tomcat의 8080과 겹치지 않게):
 
 ```powershell
 $env:JENKINS_HOME = "C:\jenkins\home"
-C:\jdk-17\bin\java.exe -jar C:\jenkins\jenkins.war --httpPort=8081
+C:\jdk-21\bin\java.exe -jar C:\jenkins\jenkins.war --httpPort=8081
 ```
 
 4. 콘솔에 출력되는 **초기 관리자 비밀번호**를 복사 (`C:\jenkins\home\secrets\initialAdminPassword` 에도 있음)

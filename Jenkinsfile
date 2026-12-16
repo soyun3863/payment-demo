@@ -6,7 +6,7 @@ pipeline {
     agent any
 
     // Jenkins > Manage Jenkins > Tools 에 등록한 JDK 이름('JDK8').
-    // Jenkins 자체는 JDK 17+로 돌지만, 이 프로젝트는 JDK 8로 빌드한다.
+    // Jenkins 자체는 JDK 21+로 돌지만, 이 프로젝트는 JDK 8로 빌드한다.
     tools {
         jdk 'JDK8'
     }
