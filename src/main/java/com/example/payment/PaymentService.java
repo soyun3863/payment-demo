@@ -15,8 +15,8 @@ public class PaymentService {
     /** 1회 결제 최대 한도: 10,000,000원 */
     public static final BigDecimal MAX_AMOUNT = new BigDecimal("10000000");
 
-    /** 수수료율 5% */
-    public static final BigDecimal FEE_RATE = new BigDecimal("0.05");
+    /** 수수료율 3.3% */
+    public static final BigDecimal FEE_RATE = new BigDecimal("0.033");
 
     /**
      * 금액이 0 이하이거나 한도를 넘으면 예외를 던진다.
@@ -34,7 +34,7 @@ public class PaymentService {
     }
 
     /**
-     * 수수료 = 금액 x 5%, 원 단위 반올림(HALF_UP). 검증을 먼저 수행한다.
+     * 수수료 = 금액 x 3.3%, 원 단위 반올림(HALF_UP). 검증을 먼저 수행한다.
      */
     public BigDecimal calculateFee(BigDecimal amount) {
         validate(amount);
