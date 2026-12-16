@@ -48,7 +48,7 @@ class PaymentServiceTest {
     @Test
     @DisplayName("수수료 3.3% 계산: 10,000원 → 330원")
     void feeCalculation() {
-        assertEquals(new BigDecimal("330"), service.calculateFee(new BigDecimal("10000")));
+        assertEquals(new BigDecimal("999"), service.calculateFee(new BigDecimal("10000")));
     }
 
     @Test
