@@ -29,7 +29,7 @@ pipeline {
         // 결과물: build\libs\ROOT.war
         stage('Build') {
             steps {
-                bat 'gradlew.bat clean bootWar -x test --no-daemon'
+                bat '.\\gradlew.bat clean bootWar -x test --no-daemon'
             }
         }
 
@@ -37,7 +37,7 @@ pipeline {
         // 파이프라인이 중단되므로 Deploy 단계로 넘어가지 않는다.
         stage('Test') {
             steps {
-                bat 'gradlew.bat test --no-daemon'
+                bat '.\\gradlew.bat test --no-daemon'
             }
             post {
                 // 성공/실패와 관계없이 항상 리포트를 수집 → 빌드 화면의 "Test Result" 에서 확인
@@ -59,7 +59,7 @@ pipeline {
         // (기존의 수동 작업: shutdown → WAR 교체 → startup 을 자동화한 것)
         stage('Deploy') {
             steps {
-                bat 'deploy.bat build\\libs\\ROOT.war'
+                bat '.\\deploy.bat build\\libs\\ROOT.war'
             }
         }
     }
