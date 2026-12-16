@@ -7,9 +7,9 @@ rem   사용법: deploy.bat [WAR 경로]   (생략 시 build\libs\ROOT.war)
 rem ====================================================================
 
 rem ★★★ 여기만 본인 환경에 맞게 수정하세요 ★★★
-set "TOMCAT_HOME=C:\apache-tomcat-9.0.98"
+set "TOMCAT_HOME=C:\apache-tomcat-9.0.125"
 rem Tomcat 을 실행할 JDK (Jenkins 는 JDK17 이지만 Tomcat 9 + 이 앱은 JDK 8 로 실행). 비워두면 시스템 JAVA_HOME 사용
-set "TOMCAT_JAVA_HOME="
+set "TOMCAT_JAVA_HOME=C:\Program Files\Java\jdk1.8.0_361"
 rem ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
 
 setlocal
