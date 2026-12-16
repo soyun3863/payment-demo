@@ -28,8 +28,8 @@ class PaymentControllerTest {
                 .content("{\"amount\": 10000}"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.valid").value(true))
-            .andExpect(jsonPath("$.fee").value(330))
-            .andExpect(jsonPath("$.total").value(10330));
+            .andExpect(jsonPath("$.fee").value(500))
+            .andExpect(jsonPath("$.total").value(10500));
     }
 
     @Test

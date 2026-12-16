@@ -46,14 +46,14 @@ class PaymentServiceTest {
     }
 
     @Test
-    @DisplayName("수수료 3.3% 계산: 10,000원 → 330원")
+    @DisplayName("수수료 5% 계산: 10,000원 → 500원")
     void feeCalculation() {
-        assertEquals(new BigDecimal("330"), service.calculateFee(new BigDecimal("10000")));
+        assertEquals(new BigDecimal("500"), service.calculateFee(new BigDecimal("10000")));
     }
 
     @Test
-    @DisplayName("수수료는 원 단위 반올림: 1,015원 → 33.495 → 33원")
+    @DisplayName("수수료는 원 단위 반올림: 1,015원 → 50.75 → 51원")
     void feeRounding() {
-        assertEquals(new BigDecimal("33"), service.calculateFee(new BigDecimal("1015")));
+        assertEquals(new BigDecimal("51"), service.calculateFee(new BigDecimal("1015")));
     }
 }
