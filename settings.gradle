@@ -1,0 +1,2 @@
+// 프로젝트 이름 정의. WAR 파일명의 기본값이 된다. (build.gradle에서 ROOT.war로 고정)
+rootProject.name = 'payment-demo'
